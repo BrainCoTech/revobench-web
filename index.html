@@ -3,101 +3,253 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RevoBench — Coming Soon</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: #fff;
-      color: #0a0e11;
-      font-family: "Helvetica Neue", Arial, sans-serif;
-    }
-    main {
-      width: min(92vw, 1200px, 128svh);
-      padding-block: clamp(18px, 4svh, 56px);
-      text-align: center;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(40px, min(8vw, 9svh), 88px);
-      line-height: 1.08;
-      letter-spacing: -.065em;
-    }
-    h1::after {
-      content: "";
-      display: inline-block;
-      width: .16em;
-      height: .16em;
-      margin-left: .04em;
-      border-radius: 50%;
-      background: #2455e6;
-    }
-    #countdown:not([hidden]) {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: baseline;
-      gap: 5px 14px;
-      margin: clamp(8px, 1.5svh, 18px) 0 0;
-      color: #495365;
-      font-size: clamp(15px, 1.35vw, 20px);
-      line-height: 1.35;
-    }
-    [role="timer"] {
-      color: #2455e6;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      word-spacing: .12em;
-    }
-    video {
-      display: block;
-      margin-top: clamp(20px, 3.5svh, 42px);
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #f5f8f8;
-      border-radius: clamp(10px, 1.4vw, 20px);
-      box-shadow: 0 12px 45px #122b4412;
-    }
-    @media (orientation: landscape) and (max-height: 540px) {
-      main { width: min(92vw, 116svh); padding-block: 10px; }
-      h1 { font-size: 8svh; }
-      #countdown:not([hidden]) { margin-top: 4px; font-size: 13px; }
-      video { margin-top: 10px; }
-    }
-  </style>
+  <meta name="theme-color" content="#ffffff">
+  <title>RevoBench — A Benchmark for Tactile Dexterity</title>
+  <meta name="description" content="Explore bimanual manipulation in RevoBench. Compare online, offline and reinforcement learning modes, inspect policy inputs and see how trajectories are evaluated.">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="scenes.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="gallery.js"></script>
 </head>
-<body>
-  <main>
-    <h1>Coming Soon</h1>
-    <p id="countdown" hidden>
-      <span id="label">Open Source Release Countdown</span>
-      <span role="timer" aria-labelledby="label"></span>
-    </p>
-    <video controls playsinline preload="metadata" aria-label="RevoBench" src="RevoBench_B_68s.mp4#t=0.001"></video>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5.5 0 6 12 12 12h4m-3-3 3 3-3 3M3 18h2c1.8 0 3-1.3 4.2-3.2m5-6.2C15.3 7 16 6 18 6h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8c0-1.2 1-1.7 2-1.1l12 7.1q1.8 1.2 0 2.4L8 20.3c-1 .6-2 .1-2-1.1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="target" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 1v7m0 16v7M1 16h7m16 0h7"/></symbol>
+    <symbol id="cube" viewBox="0 0 32 32"><path d="M3 9 16 2l13 7v14l-13 7-13-7zM3 9l13 7 13-7M16 16v14M9.5 5.5l13 7"/></symbol>
+    <symbol id="layers" viewBox="0 0 32 32"><path d="M2 10 16 3l14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></symbol>
+    <symbol id="touch" viewBox="0 0 32 32"><path d="M4 16a12 12 0 0 1 24 0v2M9 5a15 15 0 0 1 14 0M3 22q1-1 1-3M6 25q2-3 2-9a8 8 0 0 1 16 0q0 7-1 11M10 28q2-4 2-12a4 4 0 0 1 8 0q0 10-1.5 14M14 30q2-6 2-14M28 21l-.6 3"/></symbol>
+    <symbol id="online" viewBox="0 0 32 32"><circle cx="16" cy="16" r="3"/><path d="M10 10a8.5 8.5 0 0 0 0 12M22 10a8.5 8.5 0 0 1 0 12M6 6a14 14 0 0 0 0 20M26 6a14 14 0 0 1 0 20"/></symbol>
+    <symbol id="offline" viewBox="0 0 32 32"><path d="M5 5v8h8M5 13a12 12 0 1 1 .8 9M17 10v7l5 3"/></symbol>
+    <symbol id="rl" viewBox="0 0 32 32"><circle cx="16" cy="5" r="3"/><circle cx="5" cy="24" r="3"/><circle cx="27" cy="24" r="3"/><circle cx="16" cy="18" r="3"/><path d="M16 8v7M8 23l5-3m6 0 5 3M5 18a11 11 0 0 1 5-10m12 0a11 11 0 0 1 5 10m-6 9a11 11 0 0 1-10 0"/></symbol>
+    <symbol id="camera" viewBox="0 0 32 32"><path d="M3 11q0-2 2-2h5l2-4h8l2 4h5q2 0 2 2v14q0 2-2 2H5q-2 0-2-2z"/><circle cx="16" cy="17" r="5.5"/></symbol>
+    <symbol id="film" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="3"/><path d="m13 11 8 5-8 5z"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="mark.svg" alt="" width="32" height="34">RevoBench</a>
+      <nav id="nav" aria-label="Navigation">
+        <a href="#scenes" data-zh="场景">Scenes</a>
+        <a href="#modes" data-zh="运行模式">Modes</a>
+        <a href="#inputs" data-zh="策略输入">Inputs</a>
+        <a href="#tasks" data-zh="任务库">Tasks</a>
+        <a href="#critics" data-zh="评测体系">Critics</a>
+        <a href="#roadmap" data-zh="路线图">Roadmap</a>
+      </nav>
+      <div class="tools">
+        <button id="language"><svg class="icon"><use href="#globe"/></svg><span data-zh="EN">中文</span></button>
+        <a class="pill dark" href="https://huggingface.co/datasets/DavidLXu/RevoBench-Refactor" target="_blank" rel="noopener"><span data-zh="数据集">Dataset</span><svg class="icon"><use href="#out"/></svg></a>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="gallery" aria-hidden="true">
+        <img class="cover mirror visible" src="media/cube.jpg" alt="" fetchpriority="high">
+        <img class="cover mirror" src="media/spin.jpg" alt="" decoding="async">
+        <img class="cover" src="media/write.jpg" alt="" decoding="async">
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="eyebrow">BrainCo Robotics</p>
+          <h1 id="title">RevoBench<span>.</span></h1>
+          <p class="tagline" data-zh="面向具身智能体的&lt;br&gt;双手灵巧操作与触觉评测基准。">An agent-native benchmark for tactile dexterity and bimanual manipulation.</p>
+          <div class="actions">
+            <a class="pill primary" href="#modes"><span data-zh="探索三种模式">Explore modes</span><svg class="icon down"><use href="#arrow"/></svg></a>
+            <button class="pill outline" data-video="RevoBench_B_68s.mp4"><svg class="icon"><use href="#play"/></svg><span data-zh="观看宣传片">Watch film</span><small>1:08</small></button>
+          </div>
+          <div class="resources">
+            <button data-release="paper" aria-controls="release-note"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span data-zh="论文">Paper</span></button>
+            <button data-release="code" aria-controls="release-note"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span data-zh="代码">Code</span></button>
+            <p id="release-note" role="status"></p>
+          </div>
+        </div>
+        <div class="gallery-controls">
+          <span id="caption" aria-live="polite">Cube rotation</span>
+          <span class="count"><b id="slide">01</b> / 03</span>
+          <button class="circle prev" aria-label="Previous image"><svg class="icon back"><use href="#arrow"/></svg></button>
+          <button class="circle next" aria-label="Next image"><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <dl class="wrap facts">
+      <div><dt><svg class="icon"><use href="#target"/></svg><span data-zh="任务目标">Task goals</span></dt><dd>180+</dd></div>
+      <div><dt><svg class="icon"><use href="#cube"/></svg><span data-zh="物体资产">Object assets</span></dt><dd>1,100+</dd></div>
+      <div><dt><svg class="icon"><use href="#layers"/></svg><span data-zh="视觉布景">Visual settings</span></dt><dd>41</dd></div>
+      <div><dt><svg class="icon"><use href="#touch"/></svg><span data-zh="双手触觉通道">Tactile channels</span></dt><dd>902</dd></div>
+    </dl>
+
+    <section id="scenes" class="section" aria-labelledby="scenes-title">
+      <div class="wrap heading">
+        <div>
+          <h2 id="scenes-title" data-zh="跨场景操作">Across environments</h2>
+          <p data-zh="22 个任务，41 种布景。点开片段可对比两种布景或观看原片。">22 tasks across 41 settings. Select a clip to compare scenes or watch the original.</p>
+        </div>
+        <div class="reel-tools">
+          <button id="shuffle-scenes" class="pill outline"><svg class="icon"><use href="#shuffle"/></svg><span data-zh="随机排列">Shuffle</span></button>
+          <button id="pause-scenes" class="circle"><svg class="icon"><use href="#pause"/></svg></button>
+        </div>
+      </div>
+      <div class="wall">
+        <div class="lane"></div>
+        <div class="lane"></div>
+      </div>
+      <div class="wrap scene-info">
+        <p class="footnote" data-zh="叠叠乐、挂耳机、折眼镜和木质迷宫使用实测位姿重新渲染。其余 18 项将原始操作视频与不同背景合成。策略在新环境中的成功率需要单独测试。">We used recorded 3D poses to replay four tasks with blocks, headphones, glasses and a marble maze. The other 18 pairs show the original video against different backgrounds. Measuring policy performance in new environments requires separate trials.</p>
+        <details>
+          <summary data-zh="布景与素材来源">About the scenes</summary>
+          <p data-zh="动作选自 2026 年 12 月 18 日更新的 RevoBench 任务演示。每组片段使用同一段动作，点开后可查看版本号、回放方式和未经换景的完整视频。">The clips come from the December 18, 2026 RevoBench demo collection. Each pair uses the same segment. Open a pair to see the recording version, replay method and full video in its original setting.</p>
+          <p data-zh="这组回放使用 RevoBench v5 的全部 40 种布景和独立的 Taku 日光客厅。RevoBench 可在重置时按种子随机选择 v5 布景。网页上的随机排列只改变回放顺序。">The gallery covers all 40 RevoBench v5 settings and the separate Taku sunlit lounge. RevoBench can randomly select a v5 setting at reset using a seed. Shuffle rearranges these prerecorded clips.</p>
+          <p data-zh="环境光、部分模型和材质来自 Poly Haven（CC0）。轨道观测舱的地球影像来自 NASA Earth Observatory 的 Blue Marble Next Generation，由 NASA GSFC 的 Reto Stöckli 制作。">Lighting, props and surface textures include CC0 assets from Poly Haven. The orbital station features imagery from NASA Earth Observatory’s Blue Marble Next Generation, by Reto Stöckli, NASA GSFC.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="modes" class="wrap section">
+      <div class="heading">
+        <h2 data-zh="三种运行模式">Operating modes</h2>
+        <p data-zh="选择模式，查看策略可用的输入。">Select a mode to explore its policy inputs.</p>
+      </div>
+      <div class="modes" role="group" aria-label="Operating modes">
+        <button class="mode" data-mode="online" aria-pressed="true" aria-controls="inputs">
+          <svg class="icon"><use href="#online"/></svg>
+          <strong data-zh="在线模式">Online</strong>
+          <span data-zh="策略推理时，仿真照常运行。物体滑落后，机器人只能靠机载传感器重新抓取，无法回滚。">Physics keeps running while the policy thinks. If an object slips, the robot has to recover using onboard sensors, without a reset.</span>
+        </button>
+        <button class="mode" data-mode="offline" aria-pressed="false" aria-controls="inputs">
+          <svg class="icon"><use href="#offline"/></svg>
+          <strong data-zh="离线模式">Offline</strong>
+          <span data-zh="暂停仿真并保存检查点。从同一状态反复试抓，对比不同动作，也可以按权限读取物体位姿。">Pause the simulation and save a checkpoint. Try several grasps from the same state, with optional access to object poses.</span>
+        </button>
+        <button class="mode" data-mode="rl" aria-pressed="false" aria-controls="inputs">
+          <svg class="icon"><use href="#rl"/></svg>
+          <strong data-zh="强化学习模式（RL）">Reinforcement learning <em>RL</em></strong>
+          <span data-zh="在转笔、双骰定向等任务中用奖励训练策略。固定权重后，再按任务的物理条件检验结果。">Train with rewards on selected tasks such as pen spinning and dice reorientation. Then freeze the policy and test it against physical criteria.</span>
+        </button>
+      </div>
+      <div id="inputs">
+        <div class="input-copy">
+          <h3 data-zh="策略输入">Policy inputs</h3>
+          <p id="mode-note" aria-live="polite"></p>
+        </div>
+        <div class="switches">
+          <label><svg class="icon"><use href="#cube"/></svg><span><strong data-zh="特权信息">Privileged state</strong><small data-zh="物体位姿、尺寸与场景地图">Object poses, dimensions and scene maps</small></span><input id="privileged" type="checkbox" role="switch"></label>
+          <label><svg class="icon"><use href="#camera"/></svg><span><strong data-zh="视觉">Vision</strong><small data-zh="头部与双腕相机的 RGB 图像">RGB images from head and wrist cameras</small></span><input id="vision" type="checkbox" role="switch" checked></label>
+          <label><svg class="icon"><use href="#touch"/></svg><span><strong data-zh="触觉">Touch</strong><small data-zh="每手 451 路压阻信号与指尖光学触觉">451 pressure channels per hand and optical fingertips</small></span><input id="touch-input" type="checkbox" role="switch" checked></label>
+          <label><svg class="icon"><use href="#film"/></svg><span><strong data-zh="人类示范视频">Human demonstration</strong><small data-zh="供策略参考的人类操作视频">A reference video of a person doing the task</small></span><input id="human" type="checkbox" role="switch"></label>
+        </div>
+        <p id="selection" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="tasks" class="section wash">
+      <div class="wrap">
+        <div class="heading">
+          <h2 data-zh="任务展示">Featured tasks</h2>
+          <button class="link" id="browse"><span data-zh="浏览 180+ 个任务目标">Browse 180+ task goals</span><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="clips" id="clips"></div>
+        <p class="footnote" data-zh="以上视频为仿真演示。任务目录包含开发中的场景，目前仅部分任务提供策略、轨迹或数据。">These clips show simulated tasks. The catalog includes work in progress. Policies, trajectories and data are available for a subset.</p>
+      </div>
+    </section>
+
+    <section id="critics" class="wrap section">
+      <div class="heading">
+        <h2 data-zh="轨迹与策略评测">Trajectory &amp; policy critics</h2>
+      </div>
+      <p class="lead" data-zh="DexHarness 根据任务协议逐项检查轨迹。以双手搬箱为例，机器人需要把纸箱抬高、移动 12 厘米并稳稳放下。三项要求全部达标，轨迹才通过验收。">DexHarness checks each trajectory against the task protocol. To carry a carton, the robot must lift it, move it 12 cm and set it down steadily. All three checks must pass.</p>
+      <div class="example">
+        <figure>
+          <video controls playsinline preload="none" poster="media/carton.jpg" src="media/carton.mp4" aria-label="Bimanual carton carry"></video>
+          <figcaption><strong data-zh="双手搬箱">Bimanual carton carry</strong><span data-zh="离线 · 单次实测 · 19.87 秒">Offline · Single trial · 19.87 s</span></figcaption>
+        </figure>
+        <div class="gates">
+          <article><span class="code">C1</span><div><h3 data-zh="任务达成">Task success</h3>
+            <p data-zh="检查抬升高度、落点和松手后的稳定性。纸箱落点误差为 2.74 毫米，小于 25 毫米的上限，松手后稳定了 2 秒。">Checks lift height, placement and stability after release. The carton settled for 2 seconds, just 2.74 mm from the target, within the 25 mm limit.</p></div></article>
+          <article><span class="code">C2</span><div><h3 data-zh="接触质量">Contact quality</h3>
+            <p data-zh="纸箱抬高超过 8 厘米时，双手各自的支撑力都要超过 0.3 牛。实测累计 5.77 秒，最低要求为 0.50 秒。">Each hand must provide more than 0.3 N of support while the carton is over 8 cm above its start. They did so for 5.77 seconds, exceeding the 0.50-second minimum.</p></div></article>
+          <article><span class="code">C3</span><div><h3 data-zh="运动质量">Motion quality</h3>
+            <p data-zh="逐帧核对 56 个关节的指令速度。所有关节中，速度占自身上限的最高比例为 15.3%。">Checks every commanded joint speed against its limit at each frame. Across all 56 joints, the highest ratio was 15.3% of the allowed speed.</p></div></article>
+        </div>
+      </div>
+      <div class="reviews">
+        <article><h3 data-zh="视频诊断">Video critic</h3><p data-zh="结合带时间戳的画面和实测值，指出失败发生在哪个阶段，建议下一轮怎样调整、如何验证。">Pairs timestamped frames with measurements to locate a failure, suggest a change and specify what to measure on the next attempt.</p></article>
+        <article><h3 data-zh="C4 · 自然度评分">C4 · Naturalness</h3><p data-zh="对已通过验收的轨迹，可额外评价动作自然度和抓握方式是否合适。人工拟人度按 1–5 分单独记录。">An optional review rates natural motion and grasp choice on accepted trajectories. Human reviewers can give a separate 1–5 rating.</p></article>
+        <article><h3 data-zh="策略表现">Policy performance</h3><p data-zh="在固定初态集合上统计首次成功率、时间与 token 预算内的解题率和总耗时。留出的初态用于检验泛化能力。">Across fixed starting states, compare first-try success, success within time and token budgets, and elapsed time. Held-out starts test generalization.</p></article>
+      </div>
+    </section>
+
+    <section id="roadmap" class="wash section">
+      <div class="wrap">
+        <div class="heading"><h2 data-zh="开放路线图">Release roadmap</h2></div>
+        <ol class="timeline">
+          <li><span data-zh="当前">Now</span><h3 data-zh="首批环境与数据">Initial release</h3>
+            <p data-zh="首批查看器可浏览 31 个任务场景，其中 11 个支持交互技能，包括策略控制的转笔。另行开放的 LeRobot 数据集覆盖 10 个任务，每项提供一条完整参考轨迹。">The preview includes 31 task scenes. Eleven have interactive skills, including a pen-spinning policy. A separate LeRobot dataset provides one complete reference trajectory for each of 10 tasks.</p>
+            <a class="link" href="https://huggingface.co/datasets/DavidLXu/RevoBench-Refactor" target="_blank" rel="noopener"><span data-zh="查看 Hugging Face 数据集">View dataset on Hugging Face</span><svg class="icon"><use href="#out"/></svg></a>
+          </li>
+          <li><span data-zh="下一步">Next</span><h3 data-zh="开放更多任务环境">More open environments</h3>
+            <p data-zh="继续打磨物体接触与初始布局，验证任务能否重复完成，再分批开源环境、参考策略和轨迹数据。">Refine contact physics and starting layouts, verify repeatable task completion and open-source more environments, reference policies and trajectories in batches.</p>
+          </li>
+          <li><span data-zh="后续计划">Planned</span><h3 data-zh="公布基准评测分数">Benchmark scores</h3>
+            <p data-zh="公布团队基线策略的逐任务分数，并列出输入条件、评测预算和判定规则，方便在相同条件下比较结果。">Publish per-task scores for our baseline policies alongside the input settings, evaluation budgets and criteria needed to reproduce each comparison.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
-  <script>
-    const release = Date.parse('2026-12-18T23:59:00+08:00');
-    const countdown = document.getElementById('countdown');
-    const timer = countdown.querySelector('[role="timer"]');
-    const pad = n => String(n).padStart(2, '0');
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="28" height="30">RevoBench</a>
+    <span>BrainCo Robotics</span>
+    <a class="link" href="#top"><span data-zh="回到顶部">Back to top</span><svg class="icon up"><use href="#arrow"/></svg></a>
+  </footer>
 
-    function updateCountdown() {
-      const remaining = release - Date.now();
-      countdown.hidden = remaining <= 0;
-      if (countdown.hidden) return;
-
-      const seconds = Math.ceil(remaining / 1000);
-      const days = Math.floor(seconds / 86400);
-      const hours = Math.floor(seconds / 3600) % 24;
-      const minutes = Math.floor(seconds / 60) % 60;
-      timer.textContent = `${pad(days)}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds % 60)}s`;
-      setTimeout(updateCountdown, remaining % 1000 || 1000);
-    }
-    updateCountdown();
-  </script>
+  <dialog id="comparison" aria-labelledby="compare-title">
+    <div class="dialogbar">
+      <div><h3 id="compare-title"></h3><p id="pair-source"></p></div>
+      <button class="circle close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="pair">
+      <figure><video muted loop playsinline preload="none"></video><figcaption></figcaption></figure>
+      <figure><video muted loop playsinline preload="none"></video><figcaption></figcaption></figure>
+    </div>
+    <input type="range" id="pair-seek" min="0" max="1000" value="0" aria-label="Seek both videos">
+    <div class="dialogbar">
+      <button class="pill outline" id="pair-pause"><svg class="icon"><use href="#pause"/></svg><span></span></button>
+      <button class="link" id="pair-original" aria-haspopup="dialog"><svg class="icon"><use href="#film"/></svg><span data-zh="看原片">Original video</span></button>
+      <button class="link" id="pair-next"><span data-zh="下一项任务">Next task</span><svg class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="video-title">
+    <div class="dialogbar"><h3 id="video-title"></h3><button class="circle close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+    <video id="player" controls playsinline preload="none"></video>
+    <div id="writing-examples" role="group" hidden></div>
+    <p id="video-info"></p>
+  </dialog>
+  <dialog id="directory" aria-labelledby="catalog-title">
+    <div class="dialogbar"><h3 id="catalog-title" data-zh="任务目录">Task catalog</h3><button class="circle close" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="filters">
+      <label><svg class="icon"><use href="#search"/></svg><input type="search" id="query" placeholder="Search by task or ID" aria-label="Search"></label>
+      <select id="collection" aria-label="Collection">
+        <option value="all" data-zh="全部任务目标">All task goals</option>
+        <option value="preview" data-zh="首批预览场景">Preview scenes</option>
+        <option value="data" data-zh="公开参考数据">Reference dataset</option>
+      </select>
+    </div>
+    <p id="result-count" aria-live="polite"></p>
+    <ul id="results"></ul>
+  </dialog>
 </body>
 </html>
