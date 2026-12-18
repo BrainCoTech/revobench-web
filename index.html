@@ -127,12 +127,12 @@
         <button class="mode" data-mode="online" aria-pressed="true" aria-controls="inputs">
           <svg class="icon"><use href="#online"/></svg>
           <strong data-zh="在线模式">Online</strong>
-          <span data-zh="策略推理时，仿真照常运行。物体滑落后，机器人只能靠机载传感器重新抓取，无法回滚。">Physics keeps running while the policy thinks. If an object slips, the robot has to recover using onboard sensors, without a reset.</span>
+          <span data-zh="视觉语言模型（VLM）可以根据任务指令和实时画面，直接输出机器人的下一步动作。模型推理时，仿真继续运行。">A vision-language model (VLM) can map a task instruction and live camera images directly to the robot’s next action. The simulation keeps running during inference.</span>
         </button>
         <button class="mode" data-mode="offline" aria-pressed="false" aria-controls="inputs">
           <svg class="icon"><use href="#offline"/></svg>
           <strong data-zh="离线模式">Offline</strong>
-          <span data-zh="暂停仿真并保存检查点。从同一状态反复试抓，对比不同动作，也可以按权限读取物体位姿。">Pause the simulation and save a checkpoint. Try several grasps from the same state, with optional access to object poses.</span>
+          <span data-zh="智能体可以调用运动规划器，也可以编写程序来控制机器人（Code as Policies）。它可以暂停仿真，从同一检查点尝试不同动作。">An agent can call a motion planner or write a program to control the robot (Code as Policies). It can pause the simulation and try different actions from the same checkpoint.</span>
         </button>
         <button class="mode" data-mode="rl" aria-pressed="false" aria-controls="inputs">
           <svg class="icon"><use href="#rl"/></svg>

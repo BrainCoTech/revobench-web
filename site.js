@@ -86,8 +86,8 @@ const configurations = {
   rl: [false, false, true, false]
 };
 const explanations = {
-  online: ['Online policies cannot read privileged state. Switch to offline mode to try it.', '在线模式下，策略无法读取特权信息。切换到离线模式即可试用这一开关。'],
-  offline: ['Toggle each input to preview what the policy can use when replaying a task.', '分别开关四类输入，查看离线重试时策略可以使用哪些信息。'],
+  online: ['If a cup slips, the robot must adjust its grip using onboard sensors. It cannot rewind or access privileged state.', '杯子打滑时，机器人要根据机载传感器的反馈调整抓握。在线模式无法回滚，也不能读取特权信息。'],
+  offline: ['With privileged state enabled, the planner can use the cup’s exact pose to compare different grasp angles from the same starting point.', '开启特权信息后，规划器可以读取杯子的精确位姿，从同一初始状态比较不同的抓取角度。'],
   rl: ['Explore a training setup. The inputs used at deployment depend on the trained policy.', '这里展示训练时的可选输入。部署时使用哪些信号，取决于具体策略。']
 };
 let mode = 'online';
