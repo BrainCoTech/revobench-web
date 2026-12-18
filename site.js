@@ -204,8 +204,9 @@ const query = $('#query');
 const collection = $('#collection');
 const preview = SCENES.map(id => {
   if (id === 'lift_pot_lid') return [id, 'Lift and Replace a Pot Lid', '提起锅盖并放回', false];
-  if (id === 'lift_kettle_lid') return [id, 'Lift and Replace a Kettle Lid', '提起壶盖并放回', false];
-  return TASKS.find(task => task[0] === id);
+  const task = TASKS.find(row => row[0] === id);
+  if (id === 'lift_kettle_lid') return [id, 'Lift and Replace a Kettle Lid', '提起壶盖并放回', task[3]];
+  return task;
 });
 const lists = {all: TASKS, preview, data: TASKS.filter(row => row[3])};
 function renderCatalog() {
