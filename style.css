@@ -75,10 +75,10 @@ h1 span { color: var(--brand); margin-left: .015em }
 :lang(zh) .tagline { max-width: 17em; letter-spacing: .01em; line-height: 1.55 }
 .actions { gap: 14px; margin-top: 36px }
 .resources { position: relative; display: flex; align-items: center; gap: 18px; width: fit-content; margin-top: 12px; color: #354050 }
-.resources button { display: flex; align-items: center; gap: 7px; min-height: 42px; font-size: 14px; font-weight: 550 }
+.resources button, .resources a { display: flex; align-items: center; gap: 7px; min-height: 42px; font-size: 14px; font-weight: 550 }
 .resources .icon { width: 18px; height: 18px }
 .resources::before { content: ""; order: 1; height: 14px; width: 1px; background: #cbd2dc }
-.resources button + button { order: 2 }
+.resources a { order: 2 }
 #release-note { position: absolute; top: 100%; left: 0; white-space: nowrap; font-size: 14px; font-weight: 500; color: white; background: var(--ink); border-radius: 10px; box-shadow: 0 4px 16px #1420351f }
 #release-note:not(:empty) { padding: 9px 15px }
 .gallery-controls { position: absolute; bottom: 29px; right: 0; gap: 9px }

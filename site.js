@@ -30,22 +30,16 @@ $('.hero').addEventListener('touchend', e => {
 }, {passive: true});
 
 const releaseNote = $('#release-note');
-const releases = {
-  paper: ['Full paper coming soon', '论文全文即将发布'],
-  code: ['Code coming soon', '代码即将开放']
-};
 let noteTimer;
 function dismissRelease() {
   clearTimeout(noteTimer);
   releaseNote.textContent = '';
 }
-$$('[data-release]').forEach(button => {
-  button.onclick = () => {
-    clearTimeout(noteTimer);
-    releaseNote.textContent = t(...releases[button.dataset.release]);
-    noteTimer = setTimeout(dismissRelease, 3500);
-  };
-});
+$('[data-release="paper"]').onclick = () => {
+  clearTimeout(noteTimer);
+  releaseNote.textContent = t('Full paper coming soon', '论文全文即将发布');
+  noteTimer = setTimeout(dismissRelease, 3500);
+};
 
 const menu = $('#menu');
 function setMenu(open) {
