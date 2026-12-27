@@ -73,6 +73,7 @@ h1 { font-size: clamp(76px, 7.3vw, 117px); font-weight: 710; letter-spacing: -.0
 h1 span { color: var(--brand); margin-left: .015em }
 .tagline { max-width: 20em; font-size: clamp(21px,1.79vw,28px); line-height: 1.42; font-weight: 435; letter-spacing: -.034em; color: #424d5d; text-wrap: balance }
 :lang(zh) .tagline { max-width: 17em; letter-spacing: .01em; line-height: 1.55 }
+.hero-note { margin-top: 10px; font-size: clamp(15px, 1.32vw, 20px); font-weight: 550 }
 .actions { gap: 14px; margin-top: 36px }
 .resources { position: relative; display: flex; align-items: center; gap: 18px; width: fit-content; margin-top: 12px; color: #354050 }
 .resources button, .resources a { display: flex; align-items: center; gap: 7px; min-height: 42px; font-size: 14px; font-weight: 550 }
