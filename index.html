@@ -7,10 +7,10 @@
   <title>RevoBench — A Benchmark for Tactile Dexterity</title>
   <meta name="description" content="Explore bimanual manipulation in RevoBench. Compare online, offline and reinforcement learning modes, inspect policy inputs and see how trajectories are evaluated.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=clean-1">
   <script defer src="catalog.js"></script>
   <script defer src="scenes.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=clean-1"></script>
   <script defer src="gallery.js"></script>
 </head>
 <body id="top">
@@ -64,18 +64,16 @@
       </div>
       <div class="wrap hero-inner">
         <div class="intro">
-          <p class="eyebrow">BrainCo Robotics</p>
+          <img class="brainco-logo" src="brainco.webp" alt="BrainCo" width="490" height="166">
           <h1 id="title">RevoBench<span>.</span></h1>
           <p class="tagline" data-zh="面向具身智能体的&lt;br&gt;双手灵巧操作与触觉评测基准。">An agent-native benchmark for tactile dexterity and bimanual manipulation.</p>
-          <p class="hero-note" data-zh="人和智能体都能轻松上手。">Easy to use for humans and agents.</p>
           <div class="actions">
             <a class="pill primary" href="#modes"><span data-zh="探索三种模式">Explore modes</span><svg class="icon down"><use href="#arrow"/></svg></a>
             <button class="pill outline" data-video="RevoBench_B_68s.mp4"><svg class="icon"><use href="#play"/></svg><span data-zh="观看宣传片">Watch film</span><small>1:08</small></button>
           </div>
           <div class="resources">
-            <button data-release="paper" aria-controls="release-note"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span data-zh="论文">Paper</span></button>
+            <a href="https://github.com/BrainCoTech/RevoBench/blob/main/docs/TASKS.md" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg><span data-zh="任务目录">Task catalog</span></a>
             <a href="https://github.com/BrainCoTech/RevoBench" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span data-zh="代码">Code</span></a>
-            <p id="release-note" role="status"></p>
           </div>
         </div>
         <div class="gallery-controls">
@@ -97,7 +95,7 @@
       <div class="wrap heading">
         <div>
           <h2 id="scenes-title" data-zh="跨场景操作">Across environments</h2>
-          <p data-zh="22 个任务，41 种布景。点开片段可对比两种布景或观看原片。">22 tasks across 41 settings. Select a clip to compare scenes or watch the original.</p>
+          <p data-zh="22 个任务，41 种布景。点击片段对比布景。">22 tasks across 41 settings. Select a clip to compare settings.</p>
         </div>
         <div class="reel-tools">
           <button id="shuffle-scenes" class="pill outline"><svg class="icon"><use href="#shuffle"/></svg><span data-zh="随机排列">Shuffle</span></button>
@@ -109,10 +107,10 @@
         <div class="lane"></div>
       </div>
       <div class="wrap scene-info">
-        <p class="footnote" data-zh="叠叠乐、挂耳机、折眼镜和木质迷宫使用实测位姿重新渲染。其余 18 项将原始操作视频与不同背景合成。策略在新环境中的成功率需要单独测试。">We used recorded 3D poses to replay four tasks with blocks, headphones, glasses and a marble maze. The other 18 pairs show the original video against different backgrounds. Measuring policy performance in new environments requires separate trials.</p>
+        <p class="footnote" data-zh="4 项任务用实测位姿重新渲染，另 18 项用原视频合成背景。换景回放不能用于判断策略成功率。">Four tasks use recorded 3D poses to render new views. The other 18 use background compositing. These replays do not measure policy success in new settings.</p>
         <details>
           <summary data-zh="布景与素材来源">About the scenes</summary>
-          <p data-zh="动作选自 2026 年 12 月 18 日更新的 RevoBench 任务演示。每组片段使用同一段动作，点开后可查看版本号、回放方式和未经换景的完整视频。">The clips come from the December 18, 2026 RevoBench demo collection. Each pair uses the same segment. Open a pair to see the recording version, replay method and full video in its original setting.</p>
+          <p data-zh="叠叠乐、挂耳机、折眼镜和木质迷宫使用位姿回放。动作选自 2026 年 12 月 18 日更新的 RevoBench 任务演示。每组片段使用同一段动作，点开后可查看版本号、回放方式和未经换景的完整视频。">The pose replays cover blocks, headphones, glasses and a marble maze. The clips come from the December 18, 2026 RevoBench demo collection. Each pair uses the same segment. Open a pair to see the recording version, replay method and full video in its original setting.</p>
           <p data-zh="这组回放使用 RevoBench v5 的全部 40 种布景和独立的 Taku 日光客厅。RevoBench 可在重置时按种子随机选择 v5 布景。网页上的随机排列只改变回放顺序。">The gallery covers all 40 RevoBench v5 settings and the separate Taku sunlit lounge. RevoBench can randomly select a v5 setting at reset using a seed. Shuffle rearranges these prerecorded clips.</p>
           <p data-zh="环境光、部分模型和材质来自 Poly Haven（CC0）。轨道观测舱的地球影像来自 NASA Earth Observatory 的 Blue Marble Next Generation，由 NASA GSFC 的 Reto Stöckli 制作。">Lighting, props and surface textures include CC0 assets from Poly Haven. The orbital station features imagery from NASA Earth Observatory’s Blue Marble Next Generation, by Reto Stöckli, NASA GSFC.</p>
         </details>
@@ -122,7 +120,6 @@
     <section id="modes" class="wrap section">
       <div class="heading">
         <h2 data-zh="三种运行模式">Operating modes</h2>
-        <p data-zh="选择模式，查看策略可用的输入。">Select a mode to explore its policy inputs.</p>
       </div>
       <div class="modes" role="group" aria-label="Operating modes">
         <button class="mode" data-mode="online" aria-pressed="true" aria-controls="inputs">
@@ -197,15 +194,15 @@
       <div class="wrap">
         <div class="heading"><h2 data-zh="开放路线图">Release roadmap</h2></div>
         <ol class="timeline">
-          <li><span data-zh="当前">Now</span><h3 data-zh="首批环境与数据">Initial release</h3>
-            <p data-zh="首批查看器可浏览 31 个任务场景，其中 11 个支持交互技能，包括策略控制的转笔。RevoTac_OXT 数据集覆盖 22 个任务，每个任务提供一条仿真参考轨迹。">The preview includes 31 task scenes. Eleven have interactive skills, including a pen-spinning policy. The RevoTac_OXT dataset includes one simulated reference trajectory for each of 22 tasks.</p>
-            <a class="link" href="https://huggingface.co/datasets/BrainCoTech/RevoTac_OXT" target="_blank" rel="noopener"><span data-zh="查看 Hugging Face 数据集">View dataset on Hugging Face</span><svg class="icon"><use href="#out"/></svg></a>
+          <li><h3 data-zh="已开放">Available now</h3>
+            <p data-zh="公开目录包含 101 个带内置技能的 Isaac Sim 场景。RevoTac_OXT 覆盖 22 个任务，每个任务含一条仿真参考轨迹。">The public catalog lists 101 Isaac Sim scenes with built-in skills. RevoTac_OXT provides one simulated reference trajectory for each of 22 tasks.</p>
+            <a class="link" href="https://huggingface.co/datasets/BrainCoTech/RevoTac_OXT" target="_blank" rel="noopener"><span data-zh="查看数据集">View dataset</span><svg class="icon"><use href="#out"/></svg></a>
           </li>
-          <li><span data-zh="下一步">Next</span><h3 data-zh="开放更多任务环境">More open environments</h3>
-            <p data-zh="继续打磨物体接触与初始布局，验证任务能否重复完成，再分批开源环境、参考策略和轨迹数据。">Refine contact physics and starting layouts, verify repeatable task completion and open-source more environments, reference policies and trajectories in batches.</p>
+          <li><h3 data-zh="更多任务环境">More environments</h3>
+            <p data-zh="验证任务能稳定复现后，分批开放环境、参考策略和轨迹。">We’ll release more environments, reference policies and trajectories as we verify that tasks can be repeated reliably.</p>
           </li>
-          <li><span data-zh="后续计划">Planned</span><h3 data-zh="公布基准评测分数">Benchmark scores</h3>
-            <p data-zh="公布团队基线策略的逐任务分数，并列出输入条件、评测预算和判定规则，方便在相同条件下比较结果。">Publish per-task scores for our baseline policies alongside the input settings, evaluation budgets and criteria needed to reproduce each comparison.</p>
+          <li><h3 data-zh="基准评测分数">Benchmark scores</h3>
+            <p data-zh="公布基线策略的逐任务分数、输入条件、评测预算和判定规则。">We’ll publish baseline scores for each task with the inputs, evaluation budget and scoring criteria.</p>
           </li>
         </ol>
       </div>

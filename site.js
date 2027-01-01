@@ -29,18 +29,6 @@ $('.hero').addEventListener('touchend', e => {
   if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) showSlide(current - Math.sign(dx));
 }, {passive: true});
 
-const releaseNote = $('#release-note');
-let noteTimer;
-function dismissRelease() {
-  clearTimeout(noteTimer);
-  releaseNote.textContent = '';
-}
-$('[data-release="paper"]').onclick = () => {
-  clearTimeout(noteTimer);
-  releaseNote.textContent = t('Full paper coming soon', '论文全文即将发布');
-  noteTimer = setTimeout(dismissRelease, 3500);
-};
-
 const menu = $('#menu');
 function setMenu(open) {
   $('#nav').classList.toggle('open', open);
@@ -49,10 +37,8 @@ function setMenu(open) {
 menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') === 'false');
 document.addEventListener('click', event => {
   if (!menu.contains(event.target)) setMenu(false);
-  if (!event.target.closest('[data-release]')) dismissRelease();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') dismissRelease();
   if (event.key === 'Escape' && $('#nav').classList.contains('open')) {
     setMenu(false);
     menu.focus();
@@ -112,17 +98,17 @@ const clips = [
     'Each hand turns a cube. The HUD shows fingertip contact and how pressure shifts across both palms as the fingers change grip.', '左右手各转动一个魔方。观察十指的接触画面和双掌压力图，看看换指时受力位置如何变化。'],
   ['dice', 'Reorient four dice', '双手转骰子', 'Tactile HUD', '触觉 HUD',
     'Each hand rotates two dice toward the target faces shown below. The HUD tracks fingertip contact and pressure across both palms.', '每只手同时转动两颗骰子，对准下方显示的目标点数。触觉 HUD 同步显示十指接触和双掌压力分布。'],
-  ['pen', 'Spin a pen', '指间转笔', 'In-hand manipulation', '掌内操作',
+  ['pen', 'Spin a pen', '指间转笔', null, null,
     'The fingers take turns supporting the pen as it rolls across the hand.', '笔杆在指间滚动，每根手指依次接住笔杆，维持连续旋转。'],
-  ['dimm', 'Install a memory module', '安装内存条', 'Precision assembly', '精密装配',
+  ['dimm', 'Install a memory module', '安装内存条', null, null,
     'Align both ends of the module with the slot, press it into place and power on the computer.', '双手将内存条两端对准插槽，按压到位后启动电脑。'],
-  ['maze', 'Guide a marble', '双手操控迷宫', 'Bimanual coordination', '双手协作',
+  ['maze', 'Guide a marble', '双手操控迷宫', null, null,
     'Tilt the wooden board with both hands to guide the marble around the holes.', '双手调整木板倾角，引导钢珠绕开洞口，滚向目标。'],
-  ['lab', 'Pipette a sample', '移液操作', 'Laboratory procedures', '实验室操作',
+  ['lab', 'Pipette a sample', '移液操作', null, null,
     'A lab sequence shows the alignment and handling needed to transfer a sample.', '观察机械手如何对齐移液器和容器，完成样品转移。'],
-  ['chopsticks', 'Use chopsticks', '用筷子夹菜', 'Tool use', '工具使用',
+  ['chopsticks', 'Use chopsticks', '用筷子夹菜', null, null,
     'Hold the bowl steady with one hand while the other uses chopsticks to pick up food.', '一手端稳碗，另一只手控制筷子的开合，把食物夹进碗里。'],
-  ['dj', 'Mix on a turntable', '双手打碟', 'Coordinated timing', '节奏协同',
+  ['dj', 'Mix on a turntable', '双手打碟', null, null,
     'One hand moves the record while the other works the fader and pads in time with the music.', '一手控制唱片，另一只手跟随节拍操作推子与打击垫。']
 ];
 const writingExamples = [
@@ -185,7 +171,7 @@ function renderClips() {
     btn.dataset.clip = id;
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.innerHTML = `<span class="still"><img loading="lazy" alt="" src="media/${id}.jpg"><i class="circle"><svg class="icon"><use href="#play"/></svg></i></span>
-      <strong>${t(en,cn)}</strong><small>${t(tag,category)}</small>`;
+      <strong>${t(en,cn)}</strong>${tag ? `<small>${t(tag,category)}</small>` : ''}`;
     btn.onclick = id === 'write'
       ? () => openWriting(btn, t(en,cn))
       : () => playFilm(`media/${id}.mp4`, t(en,cn), t(detail,description), btn);
